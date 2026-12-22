@@ -1,6 +1,7 @@
 name: Python
 
 on:
+  pull_request:
   push:
     tags:
       - "cql2-v*"
