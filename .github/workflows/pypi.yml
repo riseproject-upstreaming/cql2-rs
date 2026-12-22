@@ -1,6 +1,7 @@
 name: Python
 
 on:
+  pull_request:
   push:
     tags:
       - "cql2-v*"
@@ -20,11 +21,11 @@ jobs:
       matrix:
         target:
           - x86_64
-          - x86
           - aarch64
           - armv7
           - s390x
           - ppc64le
+          - riscv64
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -55,6 +56,7 @@ jobs:
           - x86
           - aarch64
           - armv7
+          - riscv64
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -99,6 +101,7 @@ jobs:
           path: dist
 
   macos:
+    if: false
     runs-on: ${{ matrix.platform.runner }}
     strategy:
       matrix:
